@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave Application Preview</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="./script.js"></script>
+  <!-- <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+        
+        .page-wrapper {
+            width: 100%;
+            min-height: 100%;
+            background: #f8f9fa;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .a4-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+        }
+        
+        /* Header Section */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #e9ecef;
+            position: relative;
+        }
+        
+        /* Print Button */
+        .print-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-left: auto;
+            align-self: flex-start;
+        }
+        
+        .print-button:hover {
+            background: #2563eb;
+        }
+        
+        .print-button:active {
+            transform: translateY(1px);
+        }
+        
+        .print-icon {
+            width: 14px;
+            height: 14px;
+        }
+        
+        /* Header layout adjustment */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        
+        .company-info h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .header-meta {
+            text-align: right;
+        }
+        
+        .application-date {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-badge.approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        /* Two Column Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .days-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 8px;
+        }
+        
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .avatar-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .info-row:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-label {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            color: #1f2937;
+            font-weight: 600;
+            text-align: right;
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+        
+        .note-text {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f9fafb;
+            border-left: 3px solid #1e3a8a;
+            font-size: 12px;
+            color: #6b7280;
+            border-radius: 4px;
+        }
+        
+        .balance-highlight {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border: 1px solid #dbeafe;
+        }
+        
+        /* Leave History Table */
+        .section-container {
+            margin-bottom: 32px;
+        }
+        
+        .history-row.hidden {
+            display: none;
+        }
+        
+        .see-more-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 12px;
+            transition: background-color 0.2s;
+        }
+        
+        .see-more-btn:hover {
+            background: #2563eb;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 16px;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .history-table thead {
+            background: #f8fafc;
+        }
+        
+        .history-table th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .history-table td {
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .history-table tbody tr:hover {
+            background: #f8fafc;
+        }
+        
+        .history-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .leave-type-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e0e7ff;
+            color: #3730a3;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Approval Workflow */
+        .workflow-container {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 28px;
+        }
+        
+        .workflow-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 24px;
+        }
+        
+        .workflow-line {
+            position: absolute;
+            top: 24px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #e5e7eb;
+            z-index: 0;
+        }
+        
+        .workflow-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+        
+        .workflow-step.completed .step-icon {
+            background: #10b981;
+            color: white;
+        }
+        
+        .workflow-step.pending .step-icon {
+            background: #fbbf24;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        
+        .step-content {
+            text-align: center;
+        }
+        
+        .step-role {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+        }
+        
+        .step-approver {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        
+        .step-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+        
+        .step-status.approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .step-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .step-timestamp {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        
+        /* Signature Section - Hidden by default, only show when printing */
+        .signature-section {
+            display: none !important;
+            margin-top: 24px;
+        }
+        
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+        
+        .signature-box {
+            text-align: center;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .signature-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .signature-line {
+            border-bottom: 2px solid #6b7280;
+            height: 32px;
+            margin: 16px auto;
+            width: 80%;
+        }
+        
+        .signature-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-top: 16px;
+            margin-bottom: 4px;
+        }
+        
+        .signature-id {
+            font-size: 12px;
+            color: #6b7280;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Print Styles - Compact Single A4 Page */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 8mm;
+            }
+            
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            body {
+                background: white !important;
+                font-size: 12px !important;
+                line-height: 1.4 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            .page-wrapper {
+                padding: 0 !important;
+                background: white !important;
+                margin: 0 !important;
+            }
+            
+            .a4-container {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                padding: 8px !important;
+                margin: 0 !important;
+                background: white !important;
+                width: 100% !important;
+            }
+            
+            /* Hide interactive elements */
+            .print-button,
+            .see-more-btn,
+            .header-top-row {
+                display: none !important;
+            }
+            
+            /* Ultra-compact header */
+            .header-section {
+                margin-bottom: 12px !important;
+                padding-bottom: 10px !important;
+                border-bottom: 1px solid #e9ecef !important;
+            }
+            
+            .company-info h1 {
+                font-size: 16px !important;
+                margin-bottom: 2px !important;
+            }
+            
+            .page-title {
+                font-size: 12px !important;
+            }
+            
+            .application-date {
+                font-size: 9px !important;
+                margin-bottom: 4px !important;
+            }
+            
+            .status-badge {
+                font-size: 9px !important;
+                padding: 4px 10px !important;
+            }
+            
+            /* Compact two-column layout */
+            .cards-container {
+                gap: 8px !important;
+                margin-bottom: 8px !important;
+                grid-template-columns: 1fr 1fr !important;
+            }
+            
+            .info-card {
+                padding: 10px !important;
+                margin-bottom: 6px !important;
+                border-radius: 4px !important;
+            }
+            
+            .card-title {
+                font-size: 13px !important;
+                margin-bottom: 6px !important;
+                padding-bottom: 3px !important;
+            }
+            
+            .avatar-section {
+                margin-bottom: 4px !important;
+            }
+            
+            .avatar {
+                width: 32px !important;
+                height: 32px !important;
+                font-size: 14px !important;
+            }
+            
+            .info-row {
+                margin-bottom: 2px !important;
+                padding: 1px 0 !important;
+            }
+            
+            .info-label {
+                font-size: 10px !important;
+                min-width: 70px !important;
+            }
+            
+            .info-value {
+                font-size: 10px !important;
+            }
+            
+            .note-text {
+                font-size: 8px !important;
+                margin-top: 4px !important;
+                padding: 3px !important;
+            }
+            
+            /* Compact Leave Balance Summary */
+            .info-card[style*="margin-bottom: 24px"] {
+                margin-bottom: 6px !important;
+                padding: 4px !important;
+            }
+            
+            .info-card[style*="margin-bottom: 24px"] .card-title {
+                font-size: 10px !important;
+                margin-bottom: 2px !important;
+            }
+            
+            .info-card[style*="margin-bottom: 24px"] .info-row {
+                margin-bottom: 1px !important;
+            }
+            
+            .info-card[style*="margin-bottom: 24px"] .info-label,
+            .info-card[style*="margin-bottom: 24px"] .info-value {
+                font-size: 7px !important;
+            }
+            
+            /* Compact sections */
+            .section-container {
+                margin-bottom: 10px !important;
+                page-break-inside: avoid !important;
+            }
+            
+            .section-title {
+                font-size: 10px !important;
+                margin-bottom: 4px !important;
+                padding: 4px !important;
+            }
+            
+            /* Compact history table */
+            .history-table {
+                font-size: 9px !important;
+                margin-bottom: 4px !important;
+            }
+            
+            .history-table th,
+            .history-table td {
+                padding: 3px 4px !important;
+                line-height: 1.3 !important;
+            }
+            
+            .history-table th {
+                font-size: 9px !important;
+            }
+            
+            .leave-type-tag {
+                font-size: 6px !important;
+                padding: 1px 3px !important;
+                margin: 0 !important;
+            }
+            
+            /* Ensure all history rows are visible */
+            .history-row.hidden {
+                display: table-row !important;
+            }
+            
+            /* Compact workflow */
+            .workflow-container {
+                margin-bottom: 4px !important;
+                page-break-inside: avoid !important;
+            }
+            
+            .workflow-steps {
+                gap: 8px !important;
+                padding: 4px 0 !important;
+            }
+            
+            .workflow-step {
+                min-width: 80px !important;
+                padding: 2px !important;
+            }
+            
+            .step-icon {
+                width: 20px !important;
+                height: 20px !important;
+                font-size: 10px !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .step-role {
+                font-size: 8px !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .step-approver {
+                font-size: 7px !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .step-status {
+                font-size: 6px !important;
+                padding: 1px 4px !important;
+                margin-top: 1px !important;
+            }
+            
+            .step-timestamp {
+                font-size: 6px !important;
+                margin-top: 1px !important;
+            }
+            
+            /* Days badge compact */
+            .days-badge {
+                font-size: 8px !important;
+                padding: 1px 4px !important;
+                margin-left: 4px !important;
+            }
+            
+            /* Hide workflow from print */
+            .workflow-container {
+                display: none !important;
+            }
+            
+            /* Show signature section only when printing */
+            .signature-section {
+                display: block !important;
+                margin-top: 10px !important;
+                padding-top: 6px !important;
+                border-top: 1px solid #333 !important;
+                page-break-inside: avoid !important;
+            }
+            
+            .signature-grid {
+                display: grid !important;
+                grid-template-columns: repeat(5, 1fr) !important;
+                gap: 3px !important;
+                margin-top: 2px !important;
+                width: 100% !important;
+            }
+            
+            .signature-box {
+                padding: 2px 1px !important;
+                min-width: 0 !important;
+                max-width: none !important;
+            }
+            
+            .signature-title {
+                font-size: 5px !important;
+                margin-bottom: 1px !important;
+                line-height: 1 !important;
+            }
+            
+            .signature-line {
+                height: 8px !important;
+                margin: 2px auto !important;
+                width: 90% !important;
+            }
+            
+            .signature-name {
+                font-size: 4px !important;
+                margin-top: 1px !important;
+                line-height: 1 !important;
+            }
+            
+            .signature-id {
+                font-size: 3px !important;
+                margin-top: 0px !important;
+                line-height: 1 !important;
+            }
+            
+            .signature-box {
+                text-align: center !important;
+                padding: 4px !important;
+            }
+            
+            .signature-title {
+                font-size: 8px !important;
+                font-weight: 600 !important;
+                margin-bottom: 2px !important;
+                color: #333 !important;
+            }
+            
+            .signature-line {
+                border-bottom: 1px solid #333 !important;
+                height: 12px !important;
+                margin: 2px 0 !important;
+                width: 80% !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            
+            .signature-name {
+                font-size: 7px !important;
+                font-weight: 500 !important;
+                margin-top: 1px !important;
+                color: #333 !important;
+            }
+            
+            .signature-id {
+                font-size: 6px !important;
+                color: #555 !important;
+                margin-top: 1px !important;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-steps {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .workflow-line {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .info-card {
+                padding: 16px;
+            }
+        }
+    </style> -->
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+    
+  <div class="page-wrapper">
+   <div class="a4-container"><!-- Header Section -->
+    <div class="header-top-row">
+      <button class="print-button" onclick="printDocument()" title="Print this page">
+       <svg class="print-icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2H5zm0 2h10v2H5V4zm0 10h10v4H5v-4z" clip-rule="evenodd"></path>
+       </svg>
+       Print
+      </button>
+     </div>
+    <div class="header-section">
+     
+     <div class="company-info">
+      <h1 id="company-name"><span style="color:black;"><em>multibrand</em></span> <em style="color: #6e0c0c;">WORKSHOP</em> ltd.</h1>
+      <div class="page-title">
+       Leave Application Preview
+      </div>
+     </div>
+     <div class="header-meta">
+      <div class="application-date">
+       Application Date: March 15, 2024
+      </div>
+      <div class="status-badge" id="status-badge">
+       PENDING
+      </div>
+     </div>
+    </div><!-- Two Column Cards -->
+    <div class="cards-container"><!-- Employee Details Card -->
+     <div class="info-card">
+      <div class="card-title">
+       Employee Details
+      </div>
+      <div class="avatar-section">
+       <div class="avatar" id="avatar-initials">
+        SA
+       </div>
+      </div>
+      <div class="info-row"><span class="info-label">Name</span> <span class="info-value" id="employee-name">Shamim Ahammad</span>
+      </div>
+      <div class="info-row"><span class="info-label">Designation</span> <span class="info-value" id="designation">Software Business Analyst</span>
+      </div>
+      <div class="info-row"><span class="info-label">Department</span> <span class="info-value" id="department">Software Development</span>
+      </div>
+      <div class="info-row"><span class="info-label">Joining Date</span> <span class="info-value">May 17, 2023</span>
+      </div>
+      <div class="info-row"><span class="info-label">Service Length</span> <span class="info-value">2 years 7 months</span>
+      </div>
+      <div class="note-text">
+       📌 Data pulled from HR master records (not editable)
+      </div>
+     </div><!-- Leave Request Card -->
+     <div class="info-card">
+      <div class="card-title">
+       Leave Request Information<span class="days-badge">3 Days</span>
+      </div>
+      <div class="info-row"><span class="info-label">Leave Type</span> <span class="info-value" id="leave-type">Casual Leave</span>
+      </div>
+      <div class="info-row"><span class="info-label">Reason</span> <span class="info-value" id="leave-reason">Personal</span>
+      </div>
+      <div class="info-row"><span class="info-label">Start Date</span> <span class="info-value">March 20, 2024</span>
+      </div>
+      <div class="info-row"><span class="info-label">End Date</span> <span class="info-value">March 22, 2024</span>
+      </div>
+      <div class="info-row"><span class="info-label">Duration</span> <span class="info-value">3 Working Days</span>
+      </div>
+      <div class="info-row"><span class="info-label">Reliever Status</span> <span class="info-value">Assigned</span>
+      </div>
+      <div class="info-row"><span class="info-label">Reliever Name</span> <span class="info-value">Rihab Rahman</span>
+      </div>
+      <div class="note-text">
+       📌 Ensure all tasks are delegated before leave period
+      </div>
+     </div>
+    </div><!-- Leave History Table -->
+    <!-- Leave Balance Summary Card -->
+    <div class="info-card" style="margin-bottom: 24px;">
+     <div class="card-title">
+      Leave Balance Summary
+     </div>
+     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0;">
+      <!-- Current Applied Section -->
+      <div>
+       <div style="font-weight: 600; color: #1e3a8a; margin-bottom: 12px; font-size: 14px; background-color: #eee7ff; padding: 8px 12px;">
+        Current Applied (Casual Leave)
+       </div>
+       <div class="info-row"><span class="info-label">Entitled</span> <span class="info-value">7</span>
+       </div>
+       <div class="info-row"><span class="info-label">Used</span> <span class="info-value">5</span>
+       </div>
+       <div class="info-row"><span class="info-label">Available</span> <span class="info-value">2</span>
+       </div>
+      </div>
+      <!-- Overall Total Section -->
+      <div>
+       <div style="font-weight: 600; color: #1e3a8a; margin-bottom: 12px; font-size: 14px; background-color: #eee7ff; padding: 8px 12px;">
+        Overall Total
+       </div>
+       <div class="info-row"><span class="info-label">Entitled</span> <span class="info-value">14</span>
+       </div>
+       <div class="info-row"><span class="info-label">Used</span> <span class="info-value">8</span>
+       </div>
+       <div class="info-row"><span class="info-label">Available</span> <span class="info-value">6</span>
+       </div>
+      </div>
+     </div>
+     <div class="note-text">
+      📌 Auto-calculated based on leave policy rules
+     </div>
+    </div>
+    <div class="section-container">
+     <div class="section-title">
+      Leave Used History
+     </div>
+     <table class="history-table">
+      <thead>
+       <tr>
+        <th>Previous Leave Date(s)</th>
+        <th>Leave Type</th>
+        <th>Duration</th>
+        <th>Status</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="history-row">
+        <td>Feb 14-16, 2024</td>
+        <td><span class="leave-type-tag">Casual Leave</span></td>
+        <td>3 Days</td>
+        <td style="color: #10b981; font-weight: 600;">Approved</td>
+       </tr>
+       <tr class="history-row">
+        <td>Jan 22, 2024</td>
+        <td><span class="leave-type-tag" style="background: #fce7f3; color: #9f1239;">Medical Leave</span></td>
+        <td>1 Day</td>
+        <td style="color: #10b981; font-weight: 600;">Approved</td>
+       </tr>
+       <tr class="history-row">
+        <td>Dec 28-29, 2023</td>
+        <td><span class="leave-type-tag">Casual Leave</span></td>
+        <td>2 Days</td>
+        <td style="color: #10b981; font-weight: 600;">Approved</td>
+       </tr>
+       <tr class="history-row">
+        <td>Nov 10, 2023</td>
+        <td><span class="leave-type-tag" style="background: #fce7f3; color: #9f1239;">Medical Leave</span></td>
+        <td>1 Day</td>
+        <td style="color: #10b981; font-weight: 600;">Approved</td>
+       </tr>
+       <tr class="history-row">
+        <td>Oct 05, 2023</td>
+        <td><span class="leave-type-tag">Casual Leave</span></td>
+        <td>1 Day</td>
+        <td style="color: #10b981; font-weight: 600;">Approved</td>
+       </tr>
+      </tbody>
+     </table>
+     <button class="see-more-btn" onclick="toggleLeaveHistory()">See More</button>
+    </div><!-- Approval Workflow -->
+    <div class="workflow-container">
+     <div class="section-title">
+      Approval Workflow &amp; Audit Trail
+     </div>
+     <div class="workflow-steps">
+      <div class="workflow-line"></div>
+      <div class="workflow-step completed">
+       <div class="step-icon">
+        ✓
+       </div>
+       <div class="step-content">
+        <div class="step-role">
+         Applicant
+        </div>
+        <div class="step-approver">
+         Shamim Ahammad
+        </div>
+        <div class="step-approver">
+         ID: EMP-2045
+        </div>
+        <div class="step-status approved">
+         Submitted
+        </div>
+        <div class="step-timestamp">
+         Mar 15, 09:30 AM
+        </div>
+       </div>
+      </div>
+      <div class="workflow-step completed">
+       <div class="step-icon">
+        ✓
+       </div>
+       <div class="step-content">
+        <div class="step-role">
+         Group Leader
+        </div>
+        <div class="step-approver">
+         Md. Hafiz
+        </div>
+        <div class="step-approver">
+         ID: MGR-1032
+        </div>
+        <div class="step-status approved">
+         Approved
+        </div>
+        <div class="step-timestamp">
+         Mar 15, 11:15 AM
+        </div>
+       </div>
+      </div>
+      <div class="workflow-step pending">
+       <div class="step-icon">
+        ⏱
+       </div>
+       <div class="step-content">
+        <div class="step-role">
+         Supervisor / PCI
+        </div>
+        <div class="step-approver">
+         Md. Rakib
+        </div>
+        <div class="step-approver">
+         ID: SUP-0745
+        </div>
+        <div class="step-status pending">
+         Pending
+        </div>
+       </div>
+      </div>
+      <div class="workflow-step">
+       <div class="step-icon">
+        4
+       </div>
+       <div class="step-content">
+        <div class="step-role">
+         Head of Department
+        </div>
+        <div class="step-approver">
+         Md. Rakib Miah
+        </div>
+        <div class="step-approver">
+         ID: HOD-0231
+        </div>
+        <div class="step-status" style="background: #f1f5f9; color: #64748b;">
+         Awaiting
+        </div>
+       </div>
+      </div>
+      <div class="workflow-step">
+       <div class="step-icon">
+        5
+       </div>
+       <div class="step-content">
+        <div class="step-role">
+         HR &amp; Admin
+        </div>
+        <div class="step-approver">
+         Md. Mozzammel Hossain
+        </div>
+        <div class="step-approver">
+         ID: HR-0156
+        </div>
+        <div class="step-status" style="background: #f1f5f9; color: #64748b;">
+         Awaiting
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <!-- Signature Section -->
+   <div class="signature-section">
+    <div class="signature-grid">
+     <div class="signature-box">
+      <div class="signature-title">Applicant</div>
+      <div class="signature-line"></div>
+      <div class="signature-name">Shamim Ahammad</div>
+      <div class="signature-id">ID: EMP-2045</div>
+     </div>
+     
+     <div class="signature-box">
+      <div class="signature-title">Group Leader</div>
+      <div class="signature-line"></div>
+      <div class="signature-name">Md. Hafiz</div>
+      <div class="signature-id">ID: SUP-1089</div>
+     </div>
+     
+     <div class="signature-box">
+      <div class="signature-title">Supervisor</div>
+      <div class="signature-line"></div>
+      <div class="signature-name">Md. Rakib</div>
+      <div class="signature-id">ID: SUP-0745</div>
+     </div>
+
+     <div class="signature-box">
+      <div class="signature-title">Department Head</div>
+      <div class="signature-line"></div>
+      <div class="signature-name">Md. Rakib Miah</div>
+      <div class="signature-id">ID: DH-0782</div>
+     </div>
+     
+     <div class="signature-box">
+      <div class="signature-title">HR & Admin</div>
+      <div class="signature-line"></div>
+      <div class="signature-name">Md. Mozzammel Hossain</div>
+      <div class="signature-id">ID: HR-0156</div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            company_name: 'multibrand WORKSHOP ltd.',
+            employee_name: 'Shamim Ahammad',
+            designation: 'Software Business Analyst',
+            department: 'Software Development',
+            leave_type: 'Casual Leave',
+            leave_reason: 'Personal'
+        };
+
+        async function onConfigChange(config) {
+            const companyName = config.company_name || defaultConfig.company_name;
+            const employeeName = config.employee_name || defaultConfig.employee_name;
+            const designation = config.designation || defaultConfig.designation;
+            const department = config.department || defaultConfig.department;
+            const leaveType = config.leave_type || defaultConfig.leave_type;
+            const leaveReason = config.leave_reason || defaultConfig.leave_reason;
+            
+            document.getElementById('company-name').textContent = companyName;
+            document.getElementById('employee-name').textContent = employeeName;
+            document.getElementById('designation').textContent = designation;
+            document.getElementById('department').textContent = department;
+            document.getElementById('leave-type').textContent = leaveType;
+            document.getElementById('leave-reason').textContent = leaveReason;
+            
+            // Update avatar initials
+            const initials = employeeName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById('avatar-initials').textContent = initials;
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['company_name', config.company_name || defaultConfig.company_name],
+                ['employee_name', config.employee_name || defaultConfig.employee_name],
+                ['designation', config.designation || defaultConfig.designation],
+                ['department', config.department || defaultConfig.department],
+                ['leave_type', config.leave_type || defaultConfig.leave_type],
+                ['leave_reason', config.leave_reason || defaultConfig.leave_reason]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: () => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b30969cf1aa9325',t:'MTc2NjU4NDQ0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
